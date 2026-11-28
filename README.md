@@ -4,7 +4,15 @@ Landing page comercial de **Info Display Solutions**, empresa guatemalteca que i
 
 **Sitio en producción:** https://zemogc.github.io/LandingPageWAY/
 
-![Vista previa del sitio](assets/img/og-image.jpg)
+![Vista previa al compartir el enlace](assets/img/og-image.jpg)
+
+## Capturas
+
+| Inicio (escritorio) | Solución (escritorio) | Móvil |
+| --- | --- | --- |
+| ![Inicio con el kiosco interactivo](docs/inicio.png) | ![Sección de la solución con navegación por QR](docs/seccion.png) | <img src="docs/movil.png" alt="Vista móvil del inicio" width="220"> |
+
+_Capturas del sitio servido en local, con Chromium a 1440 px y a 390 px._
 
 ## Qué incluye
 
