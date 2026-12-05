@@ -182,13 +182,19 @@
     var goTo = function (i) {
       slides[current].classList.remove('active');
       dots[current].classList.remove('active');
+      dots[current].removeAttribute('aria-current');
       current = (i + slides.length) % slides.length;
       slides[current].classList.add('active');
       dots[current].classList.add('active');
+      dots[current].setAttribute('aria-current', 'true');
     };
+    dots[current].setAttribute('aria-current', 'true');
+    // Pausa mientras el puntero o el foco del teclado estén en el carrusel: quien navega con
+    // Tab no debe ver cambiar la imagen bajo el punto que acaba de enfocar.
+    var hasFocus = function () { return carousel.contains(document.activeElement); };
     var stop = function () { clearInterval(timer); carousel.classList.add('is-paused'); };
     var start = function () {
-      if (reduceMotion) return;
+      if (reduceMotion || hasFocus()) return;
       clearInterval(timer);
       carousel.classList.remove('is-paused');
       timer = setInterval(function () { goTo(current + 1); }, AUTOPLAY_MS);
@@ -206,6 +212,10 @@
     dots.forEach(function (dot, i) { dot.addEventListener('click', function () { goTo(i); restart(); }); });
     carousel.addEventListener('mouseenter', stop);
     carousel.addEventListener('mouseleave', start);
+    carousel.addEventListener('focusin', stop);
+    carousel.addEventListener('focusout', function (e) {
+      if (!carousel.contains(e.relatedTarget) && !carousel.matches(':hover')) start();
+    });
 
     var touchX = 0;
     carousel.addEventListener('touchstart', function (e) { touchX = e.changedTouches[0].screenX; stop(); }, { passive: true });
