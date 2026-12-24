@@ -21,7 +21,11 @@
     if (e.target.closest('a')) setMenu(false);
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') setMenu(false);
+    if (e.key !== 'Escape' || !links.classList.contains('is-open')) return;
+    // Si el foco estaba en un enlace del menú, vuelve al botón: si no, queda en un elemento oculto.
+    var focusInMenu = links.contains(document.activeElement);
+    setMenu(false);
+    if (focusInMenu) toggle.focus();
   });
 
   var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
