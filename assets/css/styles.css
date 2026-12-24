@@ -350,10 +350,14 @@ section { padding-block: clamp(72px, 9vw, 120px); }
 .carousel-arrow svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .carousel-prev { left: max(20px, env(safe-area-inset-left, 0px)); }
 .carousel-next { right: max(20px, env(safe-area-inset-right, 0px)); }
-.carousel-dots { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; width: min(46%, 420px); z-index: 3; }
-.carousel-dot { flex: 1; height: 4px; border: 0; border-radius: 2px; background: rgba(11, 11, 61, 0.18); cursor: pointer; position: relative; overflow: hidden; }
+.carousel-dots { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; width: min(46%, 420px); z-index: 3; }
+/* El botón mide 24 px de alto (área táctil mínima, WCAG 2.5.8); la barra visible sigue siendo de 4 px. */
+.carousel-dot { flex: 1; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }
+.carousel-dot::before,
+.carousel-dot.active::after { content: ''; position: absolute; left: 0; right: 0; top: 10px; height: 4px; border-radius: 2px; }
+.carousel-dot::before { background: rgba(11, 11, 61, 0.18); }
 .carousel-dot.active::after {
-  content: ''; position: absolute; inset: 0; background: var(--ink); transform-origin: left;
+  background: var(--ink); transform-origin: left;
   animation: dotFill var(--autoplay, 6s) linear forwards;
 }
 .carousel.is-paused .carousel-dot.active::after { animation-play-state: paused; }
@@ -621,7 +625,7 @@ section { padding-block: clamp(72px, 9vw, 120px); }
   .carousel-arrow svg { width: 16px; height: 16px; }
   .carousel-prev { left: 8px; }
   .carousel-next { right: 8px; }
-  .carousel-dots { width: 50%; bottom: 8px; }
+  .carousel-dots { width: 50%; bottom: 0; }
   .footer-main { grid-template-columns: minmax(0, 1fr); }
   .form-box iframe { height: 820px; }
 }
