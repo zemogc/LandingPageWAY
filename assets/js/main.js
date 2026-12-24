@@ -57,7 +57,21 @@
   var kTitle = document.getElementById('kioskTitle');
   var kHint = document.getElementById('kioskHint');
   var kEta = document.getElementById('kioskEta');
+  var kiosk = document.getElementById('kiosk');
+  var kResult = kiosk.querySelector('.kiosk-result');
   var currentRoom = null;
+
+  // La demostración automática no se anuncia: un lector de pantalla leería un destino nuevo
+  // cada pocos segundos. Solo se anuncia lo que la persona elige.
+  kResult.setAttribute('aria-live', 'off');
+
+  // Pausa mientras el puntero o el foco estén en el kiosco: nada cambia bajo quien lo usa.
+  var pointerInKiosk = false;
+  kiosk.addEventListener('mouseenter', function () { pointerInKiosk = true; });
+  kiosk.addEventListener('mouseleave', function () { pointerInKiosk = false; });
+  function kioskBusy() {
+    return document.hidden || pointerInKiosk || kiosk.contains(document.activeElement);
+  }
 
   function showRoute(key) {
     var d = destinations[key];
@@ -95,6 +109,7 @@
   chips.forEach(function (chip) {
     chip.addEventListener('click', function () {
       userPicked = true;
+      kResult.setAttribute('aria-live', 'polite');
       showRoute(chip.dataset.dest);
     });
   });
@@ -105,7 +120,7 @@
   var demoIndex = 0;
   if (!reduceMotion) {
     setInterval(function () {
-      if (userPicked || document.hidden) return;
+      if (userPicked || kioskBusy()) return;
       demoIndex = (demoIndex + 1) % demoKeys.length;
       showRoute(demoKeys[demoIndex]);
     }, 4200);
@@ -132,7 +147,7 @@
   var adIndex = 0;
   if (!reduceMotion) {
     setInterval(function () {
-      if (document.hidden) return;
+      if (kioskBusy()) return;
       adIndex = (adIndex + 1) % ads.length;
       adBox.style.opacity = 0;
       setTimeout(function () {
