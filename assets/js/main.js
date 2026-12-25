@@ -20,6 +20,12 @@
   links.addEventListener('click', function (e) {
     if (e.target.closest('a')) setMenu(false);
   });
+  // Un toque fuera del desplegable lo cierra: si no, tapa el contenido hasta volver al botón.
+  document.addEventListener('click', function (e) {
+    if (!links.classList.contains('is-open')) return;
+    if (links.contains(e.target) || toggle.contains(e.target)) return;
+    setMenu(false);
+  });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape' || !links.classList.contains('is-open')) return;
     // Si el foco estaba en un enlace del menú, vuelve al botón: si no, queda en un elemento oculto.
