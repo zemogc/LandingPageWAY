@@ -587,7 +587,10 @@ section { padding-block: clamp(72px, 9vw, 120px); }
 }
 
 @media (max-width: 960px) {
-  .nav-toggle { display: inline-flex; }
+  /* El <nav> queda sin ancho (su lista es un desplegable absoluto): se ordena antes del botón
+     para que space-between lleve el botón al borde derecho y no al centro de la barra. */
+  .site-nav nav { order: 1; }
+  .nav-toggle { display: inline-flex; order: 2; }
   .nav-links {
     position: absolute; top: 100%; left: 0; right: 0;
     flex-direction: column; align-items: stretch; gap: 0;
