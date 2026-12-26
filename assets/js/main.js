@@ -136,14 +136,15 @@
     }, 4200);
   }
 
-  // Reloj del kiosco
+  // Reloj del kiosco: se actualiza justo al cambiar el minuto (con un intervalo fijo
+  // podía quedar hasta 30 s atrasado respecto a la hora del teléfono o del equipo).
   var clock = document.getElementById('kioskClock');
   function tick() {
     var now = new Date();
     clock.textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    setTimeout(tick, 60000 - now.getSeconds() * 1000 - now.getMilliseconds() + 50);
   }
   tick();
-  setInterval(tick, 30000);
 
   // Franja publicitaria del kiosco: rota los tipos de anunciante
   var ads = [
