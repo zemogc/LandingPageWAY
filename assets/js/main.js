@@ -142,6 +142,9 @@
   function tick() {
     var now = new Date();
     clock.textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    // El año del pie también avanza a medianoche del 31 de diciembre si la página sigue abierta.
+    var footerYear = document.getElementById('year');
+    if (footerYear) footerYear.textContent = now.getFullYear();
     setTimeout(tick, 60000 - now.getSeconds() * 1000 - now.getMilliseconds() + 50);
   }
   tick();
